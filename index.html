@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f0e5" />
+    <meta name="description" content="A visitor journey through American painting. Look closely, imagine the space, and reconsider what a peaceful scene can hold." />
+    <title>Looks Like Peace — A visitor journey through American painting</title>
+    <link rel="preconnect" href="https://cdn.knightlab.com" />
+    <link rel="stylesheet" href="https://cdn.knightlab.com/libs/juxtapose/latest/css/juxtapose.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+          "@sparkjsdev/spark": "https://sparkjs.dev/releases/spark/2.4.0/spark.module.js"
+        }
+      }
+    </script>
+    <script defer src="https://cdn.knightlab.com/libs/juxtapose/latest/js/juxtapose.min.js"></script>
+    <script defer src="content.js"></script>
+    <script defer src="app.js?v=3"></script>
+    <script type="module" src="spark-viewer.js?v=8"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the experience</a>
+    <header class="site-header" hidden>
+      <div class="header-brand">
+        <a class="brand-name" href="#stage-1" data-go="1">Looks Like Peace</a>
+        <p>A visitor journey through American painting</p>
+        <button class="choose-painting-link" type="button" data-open-selection>Choose another painting</button>
+      </div>
+      <nav class="stage-nav" aria-label="Experience stages">
+        <button type="button" data-stage="1" aria-current="step"><span>01</span> First impression</button>
+        <button type="button" data-stage="2"><span>02</span> Imagine the space</button>
+        <button type="button" data-stage="3"><span>03</span> Reveal the history</button>
+        <button type="button" data-stage="4"><span>04</span> Reconsider</button>
+      </nav>
+    </header>
+
+    <main id="main" class="site-main">
+      <section class="welcome-screen" data-screen="welcome" aria-labelledby="welcome-heading">
+        <div class="welcome-art" aria-hidden="true"><img data-welcome-image alt="" /></div>
+        <div class="welcome-copy">
+          <p class="eyebrow">A visitor journey through American painting</p>
+          <h1 id="welcome-heading" tabindex="-1">Looks Like<br /><em>Peace</em></h1>
+          <p class="welcome-intro">Look closely. Imagine the space. Discover the histories a peaceful scene can hold.</p>
+          <button class="button button-primary welcome-enter" type="button" data-enter>Enter <span aria-hidden="true">→</span></button>
+          <p class="welcome-footnote">A place for curiosity, not one right answer.</p>
+        </div>
+        <span class="welcome-caption">George Caleb Bingham · 1845</span>
+      </section>
+
+      <section class="introduction-screen" data-screen="introduction" aria-labelledby="introduction-heading" hidden>
+        <div class="stage-heading">
+          <p class="eyebrow">About the project</p>
+          <h1 id="introduction-heading" tabindex="-1">Everyday scenes can carry complicated histories.</h1>
+          <p class="stage-intro">Looks Like Peace is an interactive web gallery about the distance between how a painting feels and what its history contains.</p>
+        </div>
+        <div class="introduction-grid">
+          <article class="introduction-feature">
+            <p class="eyebrow">The subject</p>
+            <h2>American scenes of everyday life, 1840–1910</h2>
+            <p>Paintings of work, gatherings, travel, and rural life can make a nation seem settled and familiar. They can also reflect the pressures around that life: war, recovery, expansion, labor, and the contested idea of the American frontier.</p>
+            <p>Looking closely means asking what a beautiful scene makes visible, what it softens, and what it leaves outside the frame.</p>
+          </article>
+          <div class="introduction-details">
+            <article class="introduction-card">
+              <h2>How it works</h2>
+              <ol>
+                <li>Form a first impression.</li>
+                <li>Explore a locally saved imagined environment in an interactive 3D viewer.</li>
+                <li>Compare the original with historical annotations through Juxtapose.</li>
+                <li>Reconsider your interpretation by writing or revising a short exhibition label.</li>
+              </ol>
+            </article>
+            <article class="introduction-card">
+              <h2>Why look this way?</h2>
+              <p>This project makes room for curiosity rather than one correct answer. Immersive exploration and historical research work together, giving you time to notice, question, and revise what a peaceful image seems to say.</p>
+            </article>
+          </div>
+        </div>
+        <div class="introduction-actions">
+          <button class="button button-secondary" type="button" data-back-welcome>← Back</button>
+          <button class="button button-primary" type="button" data-introduction-continue>Choose a painting <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="introduction-source">Context: <a href="https://www.metmuseum.org/perspectives/articles/2025/10/american-scenes-of-everyday-life-1840-1910" target="_blank" rel="noopener noreferrer">The Met, “American Scenes of Everyday Life, 1840–1910”</a></p>
+      </section>
+
+      <section class="selection-screen" data-screen="selection" aria-labelledby="selection-heading" hidden>
+        <div class="stage-heading">
+          <p class="eyebrow">Choose a painting</p>
+          <h1 id="selection-heading" tabindex="-1">Where shall we begin?</h1>
+          <p class="stage-intro">Explore how peaceful-looking scenes can hold stories about work, place, history, and power.</p>
+        </div>
+        <div class="painting-options" data-painting-options role="group" aria-label="Available paintings"></div>
+        <div class="selection-actions">
+          <button class="button button-secondary" type="button" data-back-welcome>← Back</button>
+          <button class="button button-primary" type="button" data-begin-painting disabled>Begin this painting <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <div class="experience-shell" id="experience" hidden>
+      <div class="journey-note"><span>LOOK CLOSELY · TAKE YOUR TIME</span><span>Writing is optional</span></div>
+
+      <section class="stage active" id="stage-1" data-stage-panel="1" aria-labelledby="first-heading">
+        <div class="stage-heading">
+          <p class="eyebrow">01 / First impression</p>
+          <h1 id="first-heading" tabindex="-1">What makes this scene seem peaceful?</h1>
+          <p class="stage-intro">Begin with what you notice. There is no single right answer.</p>
+        </div>
+        <div class="first-layout">
+          <figure class="artwork-card">
+            <img class="main-artwork" data-artwork-image alt="A fur trader paddles a canoe down a quiet river with a younger passenger, cargo, and a black cat. Soft light and reflections fill the scene." />
+            <div class="artwork-image-fallback" data-artwork-fallback hidden></div>
+            <figcaption class="artwork-caption">
+              <div><cite data-artwork-title></cite><span class="caption-separator">·</span><span data-artwork-artist></span><span class="caption-separator">·</span><span data-artwork-date></span></div>
+              <div class="museum-credit" data-artwork-credit></div>
+            </figcaption>
+          </figure>
+          <form class="reflection-form" id="first-label-form">
+            <label for="first-label">Your first exhibition label <span>(optional)</span></label>
+            <p class="field-hint" id="first-label-hint">Write a short phrase describing your first impression.</p>
+            <textarea id="first-label" maxlength="240" aria-describedby="first-label-hint" rows="4" placeholder="A quiet journey through the morning mist"></textarea>
+            <div class="button-row">
+              <button class="button button-primary" type="submit">Continue <span aria-hidden="true">→</span></button>
+              <button class="button button-secondary" type="button" data-go="2" data-skip-writing>Skip writing</button>
+            </div>
+            <p class="privacy-note"><span aria-hidden="true">◌</span> Your words stay in this browser session.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="stage" id="stage-2" data-stage-panel="2" aria-labelledby="space-heading" hidden>
+        <div class="stage-heading">
+          <p class="eyebrow">02 / Imagine the space</p>
+          <h1 id="space-heading" tabindex="-1">Imagine the space.</h1>
+          <p class="stage-intro">A creative interpretation inspired by the painting—not a historical reconstruction.</p>
+        </div>
+        <div class="marble-layout">
+          <div class="marble-viewer" aria-labelledby="marble-viewer-title">
+            <div class="viewer-topline"><span class="viewer-mark" aria-hidden="true">✳</span><span id="marble-viewer-title">An imagined world, saved with this project</span><span class="viewer-status" id="marble-status" role="status" aria-live="polite">Local world</span></div>
+            <div class="marble-preview splat-preview">
+              <div class="splat-viewer" data-splat-viewer aria-label="Interactive Gaussian-splat world viewer"></div>
+              <div class="splat-loading" data-splat-status role="status" aria-live="polite">Choose a painting to load its saved world.</div>
+              <div class="splat-viewer-actions">
+                <button class="splat-viewer-action" type="button" data-toggle-splat-fullscreen aria-label="Enter full screen" aria-pressed="false">Full screen</button>
+                <button class="splat-viewer-action" type="button" data-reset-splat-view aria-label="Reset the world view">Reset view</button>
+              </div>
+              <div class="splat-caption">
+                <p class="eyebrow">Step into an imagined landscape</p>
+                <p>Drag to look around · Scroll or pinch to zoom</p>
+              </div>
+            </div>
+          </div>
+          <aside class="space-aside">
+            <div class="notice-card">
+              <span class="notice-icon" aria-hidden="true">i</span>
+              <div><h2>Before you explore</h2><p>A creative interpretation inspired by the painting—not a historical reconstruction.</p></div>
+            </div>
+            <div class="instruction-card">
+              <h2>How to look around</h2>
+              <p>Drag or swipe the picture to look around. Scroll with a mouse or pinch on a touchscreen to zoom. If you get turned around, choose “Reset view.” This imagined scene is optional; return to the painting whenever you are ready.</p>
+              <div class="walkthrough" data-walkthrough></div>
+            </div>
+            <div class="button-row space-actions">
+              <button class="button button-secondary" type="button" data-go="1">← Return to painting</button>
+              <button class="button button-primary" type="button" data-go="3">Continue to the history <span aria-hidden="true">→</span></button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="stage" id="stage-3" data-stage-panel="3" aria-labelledby="history-heading" hidden>
+        <div class="stage-heading history-heading">
+          <p class="eyebrow">03 / Reveal the history</p>
+          <h1 id="history-heading" tabindex="-1">What does the calm leave out?</h1>
+          <p class="stage-intro">Move the divider to compare the painting with researched context.</p>
+        </div>
+        <div class="comparison-card">
+          <div id="juxtapose-mount" class="juxtapose-mount" aria-label="Interactive comparison: original painting and historical annotations"></div>
+          <div class="comparison-controls" aria-label="Comparison view options">
+            <button type="button" class="button button-secondary" data-compare="original">Show original</button>
+            <span class="comparison-hint">Or drag the divider to explore.</span>
+            <button type="button" class="button button-secondary" data-compare="annotations">Show annotations</button>
+          </div>
+          <p class="comparison-fallback" id="comparison-fallback" hidden>The comparison library did not load. The original painting and researched notes remain available below.</p>
+        </div>
+        <div class="annotation-reading" id="annotation-reading">
+          <details class="annotation-disclosure">
+            <summary>Historical notes &amp; questions</summary>
+            <div class="annotation-disclosure-content">
+              <p class="annotation-intro">Sourced historical statements are labeled as such. Questions are invitations to reflect, not conclusions you need to reach.</p>
+              <div class="annotation-list" data-annotation-list></div>
+            </div>
+          </details>
+          <details class="annotation-disclosure footnotes-disclosure">
+            <summary>Footnotes</summary>
+            <div class="annotation-disclosure-content">
+              <p class="source-line">Sources: <a data-met-link target="_blank" rel="noopener noreferrer">The Metropolitan Museum of Art collection record</a><span data-study-source-separator hidden> · </span><a data-study-link target="_blank" rel="noopener noreferrer" hidden>The Met, “Talking It Over: A Patriotic Genre Painting”</a><span data-native-source-separator> · </span><a data-native-perspectives-link target="_blank" rel="noopener noreferrer">The Met, “Native Perspectives”</a><span data-political-source-separator> · </span><a data-political-context-link target="_blank" rel="noopener noreferrer">The 1840 log-cabin campaign</a><span data-juxtapose-source-separator> · </span><a data-juxtapose-source-link target="_blank" rel="noopener noreferrer">Supplied Juxtapose comparison</a></p>
+            </div>
+          </details>
+        </div>
+        <div class="stage-footer-actions">
+          <button class="button button-secondary" type="button" data-go="2">← Return to the space</button>
+          <button class="button button-primary" type="button" data-go="4">Reconsider your label <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="stage" id="stage-4" data-stage-panel="4" aria-labelledby="reconsider-heading" hidden>
+        <div class="stage-heading">
+          <p class="eyebrow">04 / Reconsider</p>
+          <h1 id="reconsider-heading" tabindex="-1">Has your interpretation changed?</h1>
+          <p class="stage-intro">Your first impression can stay, shift, or remain an open question.</p>
+        </div>
+        <div class="reconsider-layout">
+          <figure class="artwork-card reconsider-artwork">
+            <img class="main-artwork" data-artwork-image alt="George Caleb Bingham’s Fur Traders Descending the Missouri." />
+            <div class="artwork-image-fallback" data-artwork-fallback hidden></div>
+            <figcaption class="artwork-caption"><cite data-artwork-title></cite><span class="caption-separator">·</span><span data-artwork-artist></span><span class="caption-separator">·</span><span data-artwork-date></span></figcaption>
+          </figure>
+          <div class="reconsider-content">
+            <div class="labels-comparison">
+              <div class="saved-label-card"><h2>Your first label</h2><p data-first-label-display></p></div>
+              <div class="saved-label-card revised-card"><h2>Your revised label</h2><p data-revised-label-display></p></div>
+            </div>
+            <p class="skipped-prompt" data-skipped-prompt hidden>You skipped writing earlier. You can add a label now, or finish without writing anything.</p>
+            <form id="revised-label-form" class="reflection-form revised-form">
+              <label for="revised-label">Write or revise your exhibition label <span>(optional)</span></label>
+              <textarea id="revised-label" maxlength="240" rows="3" placeholder="What would you like another visitor to notice?"></textarea>
+              <div class="button-row reconsider-buttons">
+                <button class="button button-primary" type="submit">Save revised label</button>
+                <button class="button button-secondary" type="button" data-keep-first>Keep my first label</button>
+                <button class="button button-text" type="button" data-go="1">Return to painting</button>
+              </div>
+              <p class="save-status" data-save-status role="status" aria-live="polite"></p>
+            </form>
+            <div class="completion-card" data-completion hidden>
+              <p class="completion-mark" aria-hidden="true">✳</p>
+              <h2>Thank you for looking closely.</h2>
+              <p>Your response stays in this browser session. You can revisit any stage or begin again when you are ready.</p>
+              <button type="button" class="button button-secondary" data-reset>Reset this visit</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <footer class="site-footer" hidden>
+      <span>LOOKS LIKE PEACE</span>
+      <button type="button" class="reset-link" data-reset>Reset this visit</button>
+    </footer>
+    <div class="visually-hidden" data-live-region aria-live="polite"></div>
+  </body>
+</html>
